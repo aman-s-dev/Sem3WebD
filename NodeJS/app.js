@@ -22,6 +22,9 @@ console.assert(5<2,"logs error if provided condition is false...helps in catchin
 
 // console.group & .groupend, .count, .trace     
 
+// prompt : taking input from user in browser console (not in nodejs console) :
+var name = prompt("prompt a Name: ");
+console.log("Hello " + name + " !");
 
 // ***Type Conversion and Coercion 
 // Number(), parseInt(), parseFloat()
@@ -63,18 +66,18 @@ console.log(2==="2"); // False  // (2=="2") gives true
 // &&, ||, !
 
 // ***Ternary 
-const num = 111;
-const status = num%37==0 ?  "Divisible" : "Not Divisible";
+var num = 111;
+var status = num%37==0 ?  "Divisible" : "Not Divisible";
 
 // ***Comma :  evaluates its operands from left to right sequentially and returns the value of the rightmost operand
 let n1, n2;
-const sum = (n1=53, n1=89, n1+n2);   
+var sum = (n1=53, n1=89, n1+n2);   
 
 // ***Relational (in) : just as in python
 
 // ***BigInt : Use n suffix to denote BigInt literals
-const big1 = 123456789012345678901234567890n;
-const big2 = 987654321098765432109876543210n;
+var big1 = 123456789012345678901234567890n;
+var big2 = 987654321098765432109876543210n;
 console.log(big1 * big2);
 
 // 
@@ -82,28 +85,28 @@ console.log(big1 * big2);
 
 //                ***Types of Functions: 
 
-function sum (a,b) {  // NAMED function
+function sum1 (a,b) {  // NAMED function
     let c = a+b;
     return c;
 }
-console.log(sum(2,3))
+console.log(sum1(2,3))
 
 
-const code = function() {   // ANONYMOUS
+var code = function() {   // ANONYMOUS
     return 'recovery';
 }
 console.log(code())
 console.log(code)
 
 
-const diff = function(a,b) {  // FUNCTION EXPRESSION (named/anonymous) (ca even be passed to another fxn)
+var diff = function(a,b) {  // FUNCTION EXPRESSION (named/anonymous) (ca even be passed to another fxn)
     return a-b;
 }
 console.log(diff(4,5))
 console.log(diff)
 
 
-const sqr = n => n*n;    // ARROW function
+var  sqr = n => n*n;    // ARROW function
 console.log(sqr(12))
 console.log(sqr);
 
@@ -120,7 +123,7 @@ function outerfn(num, callback){
     let op = callback(num);
     return(op);
 }
-const callbak = n => (n*n)/7;
+var  callbak = n => (n*n)/7;
 console.log(outerfn(237, callbak));
 
 
@@ -130,7 +133,7 @@ function Person(name, sex, age){     // CONSTRUCTOR function
     this.sex = sex;
     this.age = age;
 }
-const user = new Person('Aman', 'M', 20); // always called with the 'new' keyword
+var  user = new Person('Aman', 'M', 20); // always called with the 'new' keyword
 console.log(user.age);
 
 
@@ -160,15 +163,15 @@ function outer(a){       // NESTED(or Inner) function
     }
     return inner;
 }
-const InnerVar = outer(13);    // the variable takes what the outer() is returning.....i.e., inner() & value of b is still not provided 
+var  InnerVar = outer(13);    // the variable takes what the outer() is returning.....i.e., inner() & value of b is still not provided 
 console.log(InnerVar(17))
 
 
 // REST PARAMETER function
-function sum(...nums) {    // the ... syntax is used to collect remaining arguments & when the number of arguments is unknown.
-  return nums.reduce((a, b) => a + b, 0);
+function sum2(...nums) {    // the ... syntax is used to collect remaining arguments & when the number of arguments is unknown.
+  return nums.reduce((acc, b) => acc + b, 0);
 }
-console.log(sum(1, 2, 3, 4, 5, 6, 7, 8, 9, 10));
+console.log(sum2(1, 2, 3, 4, 5, 6, 7, 8, 9, 10));
 
 
 
@@ -178,120 +181,10 @@ console.log(sum(1, 2, 3, 4, 5, 6, 7, 8, 9, 10));
 //                ***Closure 
 
 
-//                ***ITERATORs
-const nums = [1,2,3,4,5];
-const it = nums[Symbol.iterator]();
-console.log(it.next())  // next() returns an Object: The method returns { value, done }
-console.log(it.next())
-for (let n of it){  // for...of
-    console.log(n)
-}
-// custom iterator
-
-
-//                ******FUNCTIONS
-
-//                ***Types of Functions: 
-
-function sum (a,b) {  // NAMED function
-    let c = a+b;
-    return c;
-}
-console.log(sum(2,3))
-
-
-const code = function() {   // ANONYMOUS
-    return 'recovery';
-}
-console.log(code())
-console.log(code)
-
-
-const diff = function(a,b) {  // FUNCTION EXPRESSION (named/anonymous) (ca even be passed to another fxn)
-    return a-b;
-}
-console.log(diff(4,5))
-console.log(diff)
-
-
-const sqr = n => n*n;    // ARROW function
-console.log(sqr(12))
-console.log(sqr);
-
-
-(function(a=12, b=13){    // IMMEDIATELY INVOKED FUNCTION EXPRESSION
-    let diff = b**2 - a**2
-    console.log(diff); // Can do return
-})();
-
-
-
-// a CALLBACK FUNCTION is passed as an argument to another function and is executed after the completion of that function.
-function outerfn(num, callback){
-    let op = callback(num);
-    return(op);
-}
-const callbak = n => (n*n)/7;
-console.log(outerfn(237, callbak));
-
-
-
-function Person(name, sex, age){     // CONSTRUCTOR function
-    this.name = name; // 'this' is a keyword that refers to the object currently executing the function
-    this.sex = sex;
-    this.age = age;
-}
-const user = new Person('Aman', 'M', 20); // always called with the 'new' keyword
-console.log(user.age);
-
-
-
-// ASYNC function
-
-
-// Generator function
-
-
-// RECURSIVE function
-function factorial(n) {
-  if (n === 0) return 1;
-  return n * factorial(n - 1);
-}
-console.log(factorial(5));
-
-
-// HIGH-ORDER function either takes another function as a parameter or returns another function. These are common in JavaScript (e.g., map, filter, reduce)
-
-
-
-
-function outer(a){       // NESTED(or Inner) function
-    function inner(b){
-        return a-b;
-    }
-    return inner;
-}
-const InnerVar = outer(13);    // the variable takes what the outer() is returning.....i.e., inner() & value of b is still not provided 
-console.log(InnerVar(17))
-
-
-// REST PARAMETER function
-function sum(...nums) {    // the ... syntax is used to collect remaining arguments & when the number of arguments is unknown.
-  return nums.reduce((a, b) => a + b, 0);
-}
-console.log(sum(1, 2, 3, 4, 5, 6, 7, 8, 9, 10));
-
-
-
-//                ***Function Binding
-
-
-//                ***Closure 
-
 
 //                ***ITERATORs
-const nums = [1,2,3,4,5];
-const it = nums[Symbol.iterator]();
+var nums = [1,2,3,4,5];
+var it = nums[Symbol.iterator]();
 console.log(it.next())  // next() returns an Object: The method returns { value, done }
 console.log(it.next())
 for (let n of it){  // for...of
